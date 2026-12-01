@@ -1,0 +1,44 @@
+{
+  "name": "al-fajar-mobile",
+  "version": "0.1.0",
+  "description": "AL FAJAR MOBILE desktop shop management system",
+  "main": "src/main/main.js",
+  "author": "AL FAJAR MOBILE",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "pack": "electron-builder --dir",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.7.0",
+    "lucide": "^0.468.0"
+  },
+  "build": {
+    "appId": "pk.alfajarmobile.desktop",
+    "productName": "AL FAJAR MOBILE",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
